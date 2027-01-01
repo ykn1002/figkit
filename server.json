@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ykn1002/figkit",
+  "title": "Figkit",
+  "description": "Figma for coding agents: exact layout, tokens mapped to your CSS, assets, a pixel diff, and declarative writes.",
+  "repository": {
+    "url": "https://github.com/ykn1002/figkit",
+    "source": "github"
+  },
+  "version": "0.4.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "figkit",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

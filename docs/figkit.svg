@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Figkit">
+  <rect width="128" height="128" rx="28" fill="#1e1e1e"/>
+  <!-- F monogram -->
+  <rect x="38" y="34" width="14" height="60" rx="5" fill="#ffffff"/>
+  <rect x="38" y="34" width="52" height="14" rx="5" fill="#ffffff"/>
+  <rect x="38" y="58" width="38" height="14" rx="5" fill="#ffffff"/>
+  <!-- cursor -->
+  <path d="M80 71l25 10-11 4-4 11z" fill="#0acf83"/>
+</svg>

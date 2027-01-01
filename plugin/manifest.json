@@ -1,0 +1,22 @@
+{
+  "name": "Figkit",
+  "id": "figkit-design-reader",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": [
+    "figma",
+    "dev"
+  ],
+  "capabilities": [
+    "inspect"
+  ],
+  "documentAccess": "dynamic-page",
+  "enablePrivatePluginApi": true,
+  "networkAccess": {
+    "allowedDomains": [
+      "ws://localhost:38451"
+    ],
+    "reasoning": "Figkit sends the design you ask for to the Figkit command-line tool running on this machine (localhost only), which hands it to your coding agent. Nothing leaves your computer."
+  }
+}
