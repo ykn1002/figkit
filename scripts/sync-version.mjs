@@ -46,6 +46,7 @@ function syncSkillDocs(dir) {
     const before = readFileSync(file, "utf8");
     const after = before
       .replace(/figkit-\d+\.\d+\.\d+\.tgz/g, `figkit-${version}.tgz`)
+      .replace(/(figkit-\d+\.\d+\.\d+\.tgz`（)\d+\.\d+\.\d+(）)/g, `$1${version}$2`)
       .replace(/(`figkit --version` 为 )\d+\.\d+\.\d+( 或更新)/g, `$1${version}$2`)
       .replace(/(（)\d+\.\d+\.\d+(，含)/g, `$1${version}$2`)
     if (after !== before) {
