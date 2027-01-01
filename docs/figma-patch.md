@@ -106,4 +106,4 @@ python scripts\patch-figma.py
 - **Windows 提示找不到 Figma 安装目录**：用 `--source "C:\Users\<你>\AppData\Local\Figma\app-<版本>"` 指定包含 `Figma.exe` 和 `resources\app.asar` 的目录。
 - **Windows 上启动脚本提示请先退出原版**：通过 Figma 菜单完全退出原版再运行 `launch-experiment.cmd`。
 
-> 补丁源码来自 [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch)（MIT，`tools/figma-plugins-patch/LICENSE`），Windows 兼容脚本的 asar 补丁逻辑和 fuse 处理已用模拟目录验证过，但还没有在真实 Windows + Figma 上实测。
+> Windows 兼容脚本的 asar 补丁逻辑和 fuse 处理已用模拟目录验证过，但还没有在真实 Windows + Figma 上实测。

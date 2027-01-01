@@ -49,7 +49,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 `figkit setup` 会链接内置 `figkit` skill、打印插件 manifest 路径（在 Figma 里 `Plugins → Development → Import plugin from manifest…` 导入一次），并检查 `compare` 需要的浏览器。之后在 Figma 运行 `Plugins → Development → Figkit` 并保持窗口打开；第一条 `figkit` 命令会自动启动本地 hub（默认 `127.0.0.1:38451`）。
 
-> 只读文件（仅查看/评论权限）会隐藏开发插件入口。项目内置补丁脚本 `tools/figma-plugins-patch/`（来自 [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch)），按 [docs/figma-patch.md](docs/figma-patch.md) 构建独立的 Figma 副本（不改原版 Figma，也不改文件权限），在副本里导入 `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` 即可。
+> 只读文件（仅查看/评论权限）会隐藏开发插件入口。项目内置补丁脚本 `tools/figma-plugins-patch/`，按 [docs/figma-patch.md](docs/figma-patch.md) 构建独立的 Figma 副本（不改原版 Figma，也不改文件权限），在副本里导入 `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` 即可。
 
 可选 MCP server：`claude mcp add --scope user figkit -- figkit mcp`。
 

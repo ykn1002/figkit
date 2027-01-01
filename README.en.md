@@ -49,7 +49,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 `figkit setup` links the bundled `figkit` skill, prints the plugin manifest path (import it once in Figma via `Plugins → Development → Import plugin from manifest…`), and checks for a browser for `compare`. After that, run `Plugins → Development → Figkit` in Figma and keep its window open; the first `figkit` command starts a local hub (default `127.0.0.1:38451`).
 
-> View-only files (view/comment access) hide the development plugin entry. The patch scripts are bundled in `tools/figma-plugins-patch/` (from [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch)); follow [docs/figma-patch.md](docs/figma-patch.md) to build a separate Figma copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there.
+> View-only files (view/comment access) hide the development plugin entry. The patch scripts are bundled in `tools/figma-plugins-patch/`; follow [docs/figma-patch.md](docs/figma-patch.md) to build a separate Figma copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there.
 
 Optional MCP server: `claude mcp add --scope user figkit -- figkit mcp`.
 
