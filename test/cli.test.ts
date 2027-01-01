@@ -12,6 +12,7 @@ import { cachedChromiums, renderUrl } from "../src/tools/browser";
 import { FakeFile, solid } from "./fake-figma";
 import { connectFakePlugin, solidPng } from "./fake-plugin";
 import { productCard } from "./scenes";
+import { freePort } from "./ports";
 
 const band = (x: number, y: number): [number, number, number] => (y >= 220 && y < 248 && x >= 24 && x < 336 ? [16, 24, 40] : [255, 255, 255]);
 /** The same drawing as `band`, as Figma's SVG export would give it. */
@@ -82,7 +83,7 @@ describe("cli without Figma", () => {
 });
 
 describe("cli with Figma", () => {
-  const port = 45000 + Math.floor(Math.random() * 2000);
+  let port: number;
   let bridge: Bridge;
   let plugin: WebSocket;
   let scene: ReturnType<typeof productCard>;
@@ -91,6 +92,7 @@ describe("cli with Figma", () => {
 
   beforeAll(async () => {
     dir = await mkdtemp(path.join(tmpdir(), "figkit-cli-"));
+    port = await freePort();
     bridge = new Bridge({ port });
     await bridge.start();
     scene = productCard();
@@ -309,7 +311,7 @@ describe("cli with Figma", () => {
 
 describe("assets", () => {
   it("writes identical drawings once and names unnamed graphics after their parent", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -345,7 +347,7 @@ describe("assets", () => {
   });
 
   it("writes instances of one component separately when they draw different things", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -374,7 +376,7 @@ describe("assets", () => {
 
 describe("design with an assets folder", () => {
   it("writes the files and names each one on its layer, in the tree and the component definitions", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -413,7 +415,7 @@ describe("design with an assets folder", () => {
   });
 
   it("points at the project's own icons, colour variables and components", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -457,7 +459,7 @@ describe("design with an assets folder", () => {
   });
 
   it("points at Tailwind utilities, a component's props and an icon library's icon", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -510,7 +512,7 @@ export function Button(props) { return <button className={buttonVariants(props)}
 
 describe("hidden Figma window", () => {
   it("fails renders at once with a clear message, and recovers when shown", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const peer = new Bridge({ port, role: "peer" });
@@ -545,7 +547,7 @@ describe("hidden Figma window", () => {
 });
 
 describe.skipIf(!hasChromium)("Figma not rendering", () => {
-  const port = 49000 + Math.floor(Math.random() * 2000);
+  let port: number;
   let bridge: Bridge;
   let plugin: WebSocket;
   let dir: string;
@@ -553,6 +555,7 @@ describe.skipIf(!hasChromium)("Figma not rendering", () => {
   beforeAll(async () => {
     process.env.FIGKIT_RASTER_WAIT_MS = "300";
     dir = await mkdtemp(path.join(tmpdir(), "figkit-stall-"));
+    port = await freePort();
     bridge = new Bridge({ port });
     await bridge.start();
     const { f, card } = productCard();
@@ -590,7 +593,7 @@ describe.skipIf(!hasChromium)("Figma not rendering", () => {
 
 describe("bridge roles", () => {
   it("hub-only fails when the port is taken; peer-only fails without a hub", async () => {
-    const port = 49000 + Math.floor(Math.random() * 1000);
+    const port = await freePort();
     await expect(new Bridge({ port, role: "peer" }).start()).rejects.toThrow(/No Figkit hub/);
     const hub = new Bridge({ port, role: "hub" });
     await hub.start();
@@ -604,7 +607,7 @@ describe("bridge roles", () => {
 
 describe("image fills: pattern tiles and hashless images", () => {
   it("exports pattern tiles and renders hashless image layers, and names them in the design", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -681,7 +684,7 @@ describe("image fills: pattern tiles and hashless images", () => {
   });
 
   it("exports no pattern for paints the design does not print (opacity 0, lower strokes, image strokes)", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -712,7 +715,7 @@ describe("image fills: pattern tiles and hashless images", () => {
   });
 
   it("exports a pattern tile through renderNode when the snapshot lacks its source entry, and fails clearly when it is gone", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -752,7 +755,7 @@ describe("image fills: pattern tiles and hashless images", () => {
 
 describe("assets --project", () => {
   it("reuses the project's own icons with --project and turns it off with none", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const f = new FakeFile();
@@ -782,7 +785,7 @@ describe("assets --project", () => {
 
 describe("diff baseline target fallback", () => {
   it("uses the baseline target when nothing is selected", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const scene = productCard();

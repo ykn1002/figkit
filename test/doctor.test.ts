@@ -9,6 +9,7 @@ import { runCli } from "../src/cli";
 import { doctor, formatDoctor } from "../src/tools/doctor";
 import { connectFakePlugin } from "./fake-plugin";
 import { productCard } from "./scenes";
+import { freePort } from "./ports";
 
 const open: { close(): unknown }[] = [];
 let oldConfigHome: string | undefined;
@@ -24,16 +25,6 @@ afterEach(async () => {
   for (const x of open.splice(0)) await x.close();
   delete process.env.FIGMA_ACCESS_TOKEN;
 });
-
-function freePort(): Promise<number> {
-  const s = net.createServer();
-  return new Promise((resolve) => {
-    s.listen(0, "127.0.0.1", () => {
-      const port = (s.address() as AddressInfo).port;
-      s.close(() => resolve(port));
-    });
-  });
-}
 
 function hub(port: number): Bridge {
   const b = new Bridge({ port });
@@ -70,7 +61,7 @@ describe("figkit doctor", () => {
   });
 
   it("reports a healthy connection with file key and versions", async () => {
-    const port = 49100 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     const { f, card } = productCard();
@@ -87,7 +78,7 @@ describe("figkit doctor", () => {
   });
 
   it("warns when the plugin is on another version", async () => {
-    const port = 49500 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     const { f } = productCard();
@@ -123,7 +114,7 @@ describe("figkit doctor", () => {
   });
 
   it("reports the comments token source and file permissions without the value", async () => {
-    const port = 50900 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     process.env.FIGMA_ACCESS_TOKEN = "secret-token-value";
@@ -135,7 +126,7 @@ describe("figkit doctor", () => {
   });
 
   it("probes a running hub as a probe peer and sees its plugins", async () => {
-    const port = 50300 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     const { f } = productCard();
@@ -150,7 +141,7 @@ describe("figkit doctor", () => {
   });
 
   it("runs through the CLI with --json and status --verbose", async () => {
-    const port = 49900 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     const { f } = productCard();
@@ -174,7 +165,7 @@ describe("figkit doctor", () => {
   });
 
   it("exits non-zero from doctor when no plugin is connected", async () => {
-    const port = 50300 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const b = hub(port);
     await b.start();
     const out: string[] = [];

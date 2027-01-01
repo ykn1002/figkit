@@ -19,6 +19,7 @@ import {
 import { Figkit } from "../src/tools/ops";
 import { FakeFile } from "./fake-figma";
 import { connectFakePlugin } from "./fake-plugin";
+import { freePort } from "./ports";
 
 const comments: FigmaComment[] = [
   {
@@ -343,7 +344,7 @@ describe("comments", () => {
   });
 
   it("asks for a token and a file key when they are missing", async () => {
-    const port = 50700 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     try {
@@ -359,7 +360,7 @@ describe("comments", () => {
   it("prints comments through the CLI as text and JSON", async () => {
     process.env.FIGMA_ACCESS_TOKEN = "secret-token";
     vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ comments }), { status: 200 })) as unknown as typeof fetch);
-    const port = 51100 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     try {
@@ -394,7 +395,7 @@ describe("comments", () => {
         return new Response(JSON.stringify({ comments }), { status: 200 });
       }) as unknown as typeof fetch,
     );
-    const port = 51500 + Math.floor(Math.random() * 400);
+    const port = await freePort();
     const hub = new Bridge({ port });
     await hub.start();
     const ws = await connectFakePlugin({ port, file: new FakeFile(), fileName: "ProductCard", fileKey: "REALFILEKEY123", selection: [] });
@@ -424,7 +425,7 @@ describe("comments", () => {
     );
     const out: string[] = [];
     const err: string[] = [];
-    const port = 55600 + Math.floor(Math.random() * 300);
+    const port = await freePort();
     const code = await runCli(["comments", "--file", "RESTKEY123456789", "--port", String(port)], { out: (t) => out.push(t), err: (t) => err.push(t) });
     expect(code).toBe(0);
     expect(out.join("\n")).toContain("#1 alice");

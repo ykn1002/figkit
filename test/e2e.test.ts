@@ -9,8 +9,9 @@ import { Bridge } from "../src/bridge/hub";
 import { createServer } from "../src/server";
 import { connectFakePlugin, solidPng } from "./fake-plugin";
 import { productCard } from "./scenes";
+import { freePort } from "./ports";
 
-const PORT = 43000 + Math.floor(Math.random() * 2000);
+let PORT: number;
 let bridge: Bridge;
 let client: Client;
 let plugin: WebSocket;
@@ -19,6 +20,7 @@ let dir: string;
 
 beforeAll(async () => {
   dir = await mkdtemp(path.join(tmpdir(), "figkit-"));
+  PORT = await freePort();
   bridge = new Bridge({ port: PORT });
   await bridge.start();
   scene = productCard();

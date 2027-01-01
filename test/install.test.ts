@@ -6,6 +6,7 @@ import { Bridge, SERVER_VERSION } from "../src/bridge/hub";
 import { pluginWarnings } from "../src/cli";
 import { compareVersions, linkSkill, refreshUpdateInfo, skillDirs, updateNotice } from "../src/install";
 import type { PluginInfo } from "../src/shared/protocol";
+import { freePort } from "./ports";
 
 const tmp = (name: string) => mkdtempSync(path.join(tmpdir(), `figkit-${name}-`));
 
@@ -119,7 +120,7 @@ describe("versions across processes", () => {
   });
 
   it("a figkit serve hub tells peers its version and stops when asked", async () => {
-    const port = 47000 + Math.floor(Math.random() * 2000);
+    const port = await freePort();
     let stopped = false;
     const hub = new Bridge({ port, role: "hub", version: "0.0.1", onStopRequest: () => (stopped = true) });
     await hub.start();
@@ -138,7 +139,7 @@ describe("versions across processes", () => {
   });
 
   it("a hub without a stop handler (an MCP server's) says so", async () => {
-    const port = 49000 + Math.floor(Math.random() * 1000);
+    const port = await freePort();
     const hub = new Bridge({ port, role: "hub" });
     await hub.start();
     const peer = new Bridge({ port, role: "peer" });

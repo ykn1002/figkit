@@ -4,15 +4,12 @@ import { allowedOrigin, Bridge } from "../src/bridge/hub";
 import { Figkit } from "../src/tools/ops";
 import { connectFakePlugin } from "./fake-plugin";
 import { productCard } from "./scenes";
+import { freePort } from "./ports";
 
 const open: { close(): unknown }[] = [];
 afterEach(async () => {
   for (const x of open.splice(0)) await x.close();
 });
-
-function port(): number {
-  return 41000 + Math.floor(Math.random() * 2000);
-}
 
 function bridge(p: number): Bridge {
   const b = new Bridge({ port: p });
@@ -31,7 +28,7 @@ describe("origin policy", () => {
   });
 
   it("closes a browser page connection from another origin", async () => {
-    const p = port();
+    const p = await freePort();
     await bridge(p).start();
     const ws = new WebSocket(`ws://127.0.0.1:${p}`, { origin: "https://evil.example" });
     const code = await new Promise<number>((r) => ws.on("close", (c) => r(c)));
@@ -41,7 +38,7 @@ describe("origin policy", () => {
 
 describe("hub and peers", () => {
   it("first process is the hub, the second a peer; both reach the plugin", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     const peer = bridge(p);
     await hub.start();
@@ -62,7 +59,7 @@ describe("hub and peers", () => {
   });
 
   it("a peer takes over when the hub exits, and the plugin can reconnect to it", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = new Bridge({ port: p });
     const peer = bridge(p);
     await hub.start();
@@ -79,7 +76,7 @@ describe("hub and peers", () => {
   });
 
   it("routes by file name when several files are open", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const a = productCard();
@@ -93,7 +90,7 @@ describe("hub and peers", () => {
   });
 
   it("finds the file a link points into when plugins can't see their file keys", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const a = productCard();
@@ -112,7 +109,7 @@ describe("hub and peers", () => {
   });
 
   it("updates a plugin's file key from state messages and routes links by it", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const a = productCard();
@@ -130,7 +127,7 @@ describe("hub and peers", () => {
   });
 
   it("tells plugins how many peer processes are connected", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const { f, card } = productCard();
@@ -148,7 +145,7 @@ describe("hub and peers", () => {
   });
 
   it("resolves waitForPlugins on an empty hub without waiting for the timeout", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const probe = new Bridge({ port: p, role: "peer", probe: true });
@@ -161,7 +158,7 @@ describe("hub and peers", () => {
   });
 
   it("answers a probe peer without counting it or notifying plugins", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     const { f, card } = productCard();
@@ -179,7 +176,7 @@ describe("hub and peers", () => {
   });
 
   it("explains how to connect when no plugin is running", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     await expect(hub.request("ping", {})).rejects.toThrow(/Plugins → Development → Figkit/);
@@ -188,7 +185,7 @@ describe("hub and peers", () => {
 
 describe("start()", () => {
   it("is idempotent: a hub never connects to itself as a peer", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = bridge(p);
     await hub.start();
     await hub.start();

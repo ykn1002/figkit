@@ -8,18 +8,15 @@ import { ApplyValidationError, prepareApply } from "../src/tools/apply";
 import { applyOps } from "../plugin/src/apply";
 import { FakeFile } from "./fake-figma";
 import { connectFakePlugin } from "./fake-plugin";
+import { freePort } from "./ports";
 
 const open: { close(): unknown }[] = [];
 afterEach(async () => {
   for (const x of open.splice(0)) await x.close();
 });
 
-function port(): number {
-  return 48000 + Math.floor(Math.random() * 2000);
-}
-
 async function setup() {
-  const p = port();
+  const p = await freePort();
   const hub = new Bridge({ port: p });
   open.push(hub);
   await hub.start();

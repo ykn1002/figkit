@@ -8,15 +8,12 @@ import { runCli } from "../src/cli";
 import { ApplyValidationError, formatApplyResult, prepareApply } from "../src/tools/apply";
 import { FakeFile } from "./fake-figma";
 import { connectFakePlugin } from "./fake-plugin";
+import { freePort } from "./ports";
 
 const open: { close(): unknown }[] = [];
 afterEach(async () => {
   for (const x of open.splice(0)) await x.close();
 });
-
-function port(): number {
-  return 46000 + Math.floor(Math.random() * 2000);
-}
 
 async function hubAt(p: number): Promise<Bridge> {
   const b = new Bridge({ port: p });
@@ -166,7 +163,7 @@ describe("apply local validation", () => {
   });
 
   it("exits 2 without touching the hub on invalid input", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const r = await cli(["apply", "-"], hub, '{"ops":[{"op":"nope"}]}');
     expect(r.code).toBe(2);
@@ -181,7 +178,7 @@ describe("apply local validation", () => {
 
 describe("apply auth and capability negotiation", () => {
   it("writes the token file with 0600 permissions and rejects missing/wrong tokens", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f, page } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Shop" });
@@ -202,7 +199,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("forwards apply without the token and records the undo step", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f, page } = scene();
     const seen: any[] = [];
@@ -228,7 +225,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("rejects plugins that do not advertise write", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Old", write: false, pluginVersion: "0.3.12" });
@@ -238,7 +235,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("requires --file when several files are connected", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const a = scene();
     const b = scene();
@@ -256,7 +253,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("does not fall back to the only plugin when --file does not match", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f, page } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Memo" });
@@ -271,7 +268,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("rejects ambiguous --file substring matches for writes", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const a = scene();
     const b = scene();
@@ -291,7 +288,7 @@ describe("apply auth and capability negotiation", () => {
   });
 
   it("refuses an old hub that did not declare write support", async () => {
-    const p = port();
+    const p = await freePort();
     const wss = new WebSocketServer({ port: p, host: "127.0.0.1" });
     open.push({
       close: () =>
@@ -316,7 +313,7 @@ describe("apply auth and capability negotiation", () => {
 
 describe("apply ops end to end", () => {
   it("creates nodes, updates, sets rich text, selects, and commits one undo", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f, page } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Memo" });
@@ -389,7 +386,7 @@ describe("apply ops end to end", () => {
   });
 
   it("dry-run validates without writing or committing", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Memo" });
@@ -403,7 +400,7 @@ describe("apply ops end to end", () => {
   });
 
   it("reports preflight errors and writes nothing", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Memo" });
@@ -423,7 +420,7 @@ describe("apply ops end to end", () => {
   });
 
   it("stops at the first failed op, or continues with --continue", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Memo" });
@@ -457,7 +454,7 @@ describe("apply ops end to end", () => {
   });
 
   it("deletes nodes and updates a page name", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f, page } = scene();
     const child = f.node({ type: "RECTANGLE", name: "R", w: 10, h: 10 }, page);
@@ -476,7 +473,7 @@ describe("apply ops end to end", () => {
   });
 
   it("returns exit 1 with a clear error for an old plugin", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const { f } = scene();
     const plugin = await connectFakePlugin({ port: p, file: f, fileName: "Old", write: false, pluginVersion: "0.3.12" });
@@ -487,7 +484,7 @@ describe("apply ops end to end", () => {
   });
 
   it("reads ops from a file and passes --file to pick the target", async () => {
-    const p = port();
+    const p = await freePort();
     const hub = await hubAt(p);
     const a = scene();
     const b = scene();
