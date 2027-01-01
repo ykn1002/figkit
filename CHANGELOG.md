@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2027-01-01
+
+- MCP server 新增 `apply` 工具：通过 MCP 也能声明式写入 Figma，和 `figkit apply` 使用同一套 JSON ops（本地校验、插件预检、整批撤销、写入审批），支持 `dry_run`、`continue_on_error`，`format: "json"` 返回每个 op 的 id / ref
+- README（中英文）和 `figkit` skill 更新 MCP 写入说明
+
 ## 0.4.2 — 2027-01-01
 
 - 去掉 README 和补丁文档里的来源署名文案
