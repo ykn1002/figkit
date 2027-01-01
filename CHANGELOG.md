@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2027-01-01
+
+- 去掉 README 和补丁文档里的来源署名文案
+- 测试改用系统分配的可用端口并放宽超时，修复并行测试偶发失败
+
 ## 0.4.1 — 2027-01-01
 
 - 内置 `figma-plugins-patch` 补丁脚本（`tools/figma-plugins-patch/`，含 Windows 兼容脚本）和 `docs/figma-patch.md`，只读文件可直接构建补丁版 Figma

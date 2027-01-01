@@ -1,6 +1,6 @@
 {
   "name": "@ykn1002/figkit",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "mcpName": "io.github.ykn1002/figkit",
   "description": "Figma CLI, MCP server and plugin for coding agents: design-to-code, declarative writes and comments — a daily-use replacement for the official Figma MCP.",
   "type": "module",
