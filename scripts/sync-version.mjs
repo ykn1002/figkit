@@ -78,9 +78,11 @@ function syncReleaseAssets(dirs) {
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
   execFileSync(npm, ["run", "build"], { cwd: root, stdio: "inherit" });
   const packOut = execFileSync(npm, ["pack", "--silent"], { cwd: root, encoding: "utf8" }).trim();
-  const tgzName = packOut.split(/\r?\n/).filter(Boolean).pop();
-  if (!tgzName || !existsSync(path.join(root, tgzName))) throw new Error(`npm pack did not create ${tgzName ?? "a tarball"}`);
-  const tgzPath = path.join(root, tgzName);
+  const packed = packOut.split(/\r?\n/).filter(Boolean).pop();
+  if (!packed || !existsSync(path.join(root, packed))) throw new Error(`npm pack did not create ${packed ?? "a tarball"}`);
+  // Scoped packages pack as <scope>-<name>-<version>.tgz; keep the asset name skill docs expect.
+  const tgzName = `figkit-${version}.tgz`;
+  const tgzPath = path.join(root, packed);
   const pluginDir = path.join(root, "plugin");
   const pluginDist = path.join(pluginDir, "dist");
   let copied = 0;
