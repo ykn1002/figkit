@@ -85,7 +85,7 @@ rmdir /s /q ".local\Figma Plugin Experiment"
 python scripts\patch-figma.py
 ```
 
-`compatible` 为 `false` 时等上游 [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch) 更新后再试；更新 Figkit 后 `tools/figma-plugins-patch/` 里的补丁脚本也会跟着更新，重新复制到 `~/figma-plugins-patch` 覆盖即可。
+`compatible` 为 `false` 说明当前 Figma 版本还没被内置补丁适配，等 Figkit 新版本更新 `tools/figma-plugins-patch/` 后再试：更新 Figkit 后把新的补丁目录重新复制到 `~/figma-plugins-patch` 覆盖即可。
 
 ## 恢复原版 / 卸载
 
