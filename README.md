@@ -16,10 +16,10 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 
 ## 项目特色
 
+- **无额度限制，不依赖官方 MCP**：CLI + Figma 桌面插件通过本地 hub 通信，完全本地运行，不走官方 Figma MCP，不受其调用次数和账号套餐额度限制。
 - **为 agent 省上下文**：`figkit design` 把设计稿压成紧凑图层树——自动布局（flex/grid）、精确尺寸与 CSS 值、token、组件定义与实例覆盖，默认 8000 token 预算，超出自动截断。
 - **对齐你的代码库**：自动扫描项目 CSS/SCSS/Less 变量、Tailwind 主题、文本样式、组件和图标，把设计稿里的颜色、字体、组件直接指向项目已有实现。
 - **可读也可写**：`figkit apply` 用 JSON ops 声明式改设计稿，先预检再写入、整批一次撤销、插件写入审批；`design --save` + `diff` 只列出变化的图层和 token。
-- **本地运行，不受官方 MCP 额度限制**：CLI + Figma 桌面插件通过本地 hub 通信，不依赖 Figma 官方 MCP 调用额度。
 - **日常可替代官方 Figma MCP**：读设计稿、改设计稿、读评论都覆盖（差异见下表）。
 - **开源可扩展**：MIT 协议，内置 `figkit` skill 供 agent 直接使用；可选 `figkit mcp` 给没有 shell 的客户端。
 
@@ -34,7 +34,7 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 | 新建文件、FigJam / Slides / Make / Spec | 不支持 | 支持 |
 | Code Connect、设计系统搜索、shader / 3D / motion、生成图片 / 图表 | 不支持 | 支持 |
 | 运行环境 | 本地 CLI + Figma 桌面插件（只读文件需补丁版 Figma） | 官方 MCP server（桌面或远程） |
-| 调用额度 | 本地运行，无额外调用额度 | 受 Figma 账号套餐额度限制 |
+| 调用额度 | 完全本地运行，无调用次数和额度限制 | 受 Figma 账号套餐和官方 MCP 额度限制 |
 | Plugin API 只读项 | `openTypeFeatures`、`annotations`、`flowStartingPoints` 不能写 | 通过 `use_figma` 写入时同样不能写 |
 
 ## 安装

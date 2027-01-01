@@ -16,10 +16,10 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 
 ## Highlights
 
+- **No call quota, no dependency on the official MCP**: the CLI and Figma desktop plugin talk through a local hub and run entirely locally — not through the official Figma MCP service, so there are no call-count or plan quotas to hit.
 - **Context-efficient for agents**: `figkit design` condenses a design into a compact layer tree — auto layout (flex/grid), exact sizes and CSS values, tokens, component definitions with per-instance overrides — with an 8000-token budget by default and automatic truncation.
 - **Aligned with your codebase**: scans your CSS/SCSS/Less variables, Tailwind theme, text styles, components and icons, and points design colours, fonts and components at what the project already has.
 - **Read and write**: `figkit apply` edits Figma declaratively with JSON ops — preflight before writing, one undo step per batch, plugin write approval; `design --save` + `diff` list only changed layers and tokens.
-- **Local, no official MCP quota**: the CLI and Figma desktop plugin talk through a local hub, with no dependency on official Figma MCP call quotas.
 - **Replaces the official Figma MCP for daily use**: reading designs, editing designs and reading comments are covered (see the table below for differences).
 - **Open source and extensible**: MIT licensed, with a bundled `figkit` skill for agents and an optional `figkit mcp` for clients without a shell.
 
@@ -34,7 +34,7 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 | New files, FigJam / Slides / Make / Spec | Not supported | Supported |
 | Code Connect, design-system search, shaders / 3D / motion, image / diagram generation | Not supported | Supported |
 | Runtime | Local CLI + Figma desktop plugin (patched Figma for view-only files) | Official MCP server (desktop or remote) |
-| Quota | Local, no extra call quota | Subject to your Figma plan quota |
+| Quota | Fully local, no call-count or quota limits | Subject to your Figma plan and official MCP quotas |
 | Read-only Plugin API fields | `openTypeFeatures`, `annotations`, `flowStartingPoints` cannot be written | Same when writing through `use_figma` |
 
 ## Setup
