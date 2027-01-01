@@ -11,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SERVER_VERSION } from "./bridge/hub";
 
-export const PACKAGE_NAME = "figkit";
+export const PACKAGE_NAME = "@ykn1002/figkit";
 const SKILL = "figkit";
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -82,7 +82,7 @@ function writeInfo(dir: string, info: UpdateInfo): void {
 /** The latest version on npm, or undefined when the registry can't be reached. */
 export async function fetchLatest(timeoutMs = 4_000): Promise<string | undefined> {
   try {
-    const res = await fetch(`https://registry.npmjs.org/${PACKAGE_NAME}/latest`, { signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetch(`https://registry.npmjs.org/${PACKAGE_NAME.replace("/", "%2F")}/latest`, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return undefined;
     const body = (await res.json()) as { version?: unknown };
     return typeof body.version === "string" ? body.version : undefined;

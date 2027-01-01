@@ -29,7 +29,7 @@ write("package-lock.json", `${JSON.stringify(lock, null, 2)}\n`);
 
 const server = JSON.parse(read("server.json"));
 server.version = version;
-for (const p of server.packages ?? []) if (p.identifier === "figkit") p.version = version;
+for (const p of server.packages ?? []) if (p.identifier === "@ykn1002/figkit") p.version = version;
 write("server.json", `${JSON.stringify(server, null, 2)}\n`);
 
 const skill = read("skills/figkit/SKILL.md");

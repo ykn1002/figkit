@@ -3,7 +3,7 @@
 <h1 align="center">Figkit</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/figkit"><img src="https://img.shields.io/npm/v/figkit.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@ykn1002/figkit"><img src="https://img.shields.io/npm/v/@ykn1002/figkit.svg" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg" alt="Node.js 20+">
 </p>
@@ -47,7 +47,7 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 要求：Node.js 20+、Figma 桌面客户端（Figma 只在桌面端运行导入的插件）。
 
 ```bash
-npm install -g figkit
+npm install -g @ykn1002/figkit
 figkit setup --skills-dir ~/.claude/skills
 ```
 
