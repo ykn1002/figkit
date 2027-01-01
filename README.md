@@ -51,6 +51,14 @@ figkit setup --skills-dir ~/.claude/skills
 
 > 只读文件（仅查看/评论权限）会隐藏开发插件入口。项目内置补丁脚本 `tools/figma-plugins-patch/`，按 [docs/figma-patch.md](docs/figma-patch.md) 构建独立的 Figma 副本（不改原版 Figma，也不改文件权限），在副本里导入 `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` 即可。
 
+也可从 GitHub Packages 安装（需要 GitHub classic PAT，scope 含 `read:packages`）：
+
+```bash
+echo "@ykn1002:registry=https://npm.pkg.github.com" >> ~/.npmrc
+echo "//npm.pkg.github.com/:_authToken=<YOUR_GITHUB_TOKEN>" >> ~/.npmrc
+npm install -g @ykn1002/figkit
+```
+
 可选 MCP server：`claude mcp add --scope user figkit -- figkit mcp`（提供读工具和 `apply` 写工具）。
 
 ## 快速开始

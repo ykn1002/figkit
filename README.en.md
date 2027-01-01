@@ -51,6 +51,14 @@ figkit setup --skills-dir ~/.claude/skills
 
 > View-only files (view/comment access) hide the development plugin entry. The patch scripts are bundled in `tools/figma-plugins-patch/`; follow [docs/figma-patch.md](docs/figma-patch.md) to build a separate Figma copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there.
 
+Or install from GitHub Packages (needs a GitHub classic PAT with `read:packages`):
+
+```bash
+echo "@ykn1002:registry=https://npm.pkg.github.com" >> ~/.npmrc
+echo "//npm.pkg.github.com/:_authToken=<YOUR_GITHUB_TOKEN>" >> ~/.npmrc
+npm install -g @ykn1002/figkit
+```
+
 Optional MCP server: `claude mcp add --scope user figkit -- figkit mcp` (read tools plus the `apply` write tool).
 
 ## Quick start
