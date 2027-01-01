@@ -32,7 +32,8 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 | 写入 Figma | `figkit apply` 声明式 JSON ops：预检、整批撤销、写入审批 | `use_figma` 执行任意 Plugin API JS，表达力更强 |
 | 评论 | `comments` 读取评论和回复（只读） | `get_comments`、`set_comment_resolved_state` |
 | 新建文件、FigJam / Slides / Make / Spec | 不支持 | 支持 |
-| Code Connect、设计系统搜索、shader / 3D / motion、生成图片 / 图表 | 不支持 | 支持 |
+| Code Connect | 读取项目已有 Code Connect 文件，`design` 输出标注对应的代码组件和 props | 读取、创建和上传映射 |
+| 设计系统搜索、shader / 3D / motion、生成图片 / 图表 | 不支持 | 支持 |
 | 运行环境 | 本地 CLI + Figma 桌面插件（只读文件需补丁版 Figma） | 官方 MCP server（桌面或远程） |
 | 调用额度 | 完全本地运行，无调用次数和额度限制 | 受 Figma 账号套餐和官方 MCP 额度限制 |
 | Plugin API 只读项 | `openTypeFeatures`、`annotations`、`flowStartingPoints` 不能写 | 通过 `use_figma` 写入时同样不能写 |
@@ -96,7 +97,7 @@ target 支持 Figma URL、节点 id（`12:34`）或省略用当前选中项；�
 - 颜色用 `#rrggbb` / `#rrggbbaa`；图片/SVG 的 `path` 由 CLI 读取后随请求发送；变量引用支持 id、库 key、`集合/名称`（名称可含 `/`）或唯一名称。
 - op 覆盖节点与结构（`createNode`、`update`、`setText`、`clone`、`group`、`createPage`…）、填充/效果/图片/矢量（`setImageFill`、`createSvg`、`booleanOp`、`setEffects`…）、变量与样式（`createVariable`、`bindVariable`、`applyStyle`…）、组件与实例（`createComponent`、`createInstance`、`combineVariants`…）、原型交互（`setReactions`）。完整清单与字段见 [docs/apply-plan.md](docs/apply-plan.md)。
 - **安全**：CLI 本地校验（退出码 2）→ 插件预检（退出码 1，不写入）→ 顺序执行，整批一次撤销；失败不回滚，已执行部分保留。hub 写 token 存于 `~/.config/figkit/write-token-<port>`（0600）；插件窗口写入审批默认开启。
-- **限制**：只读文件写入失败，需要编辑权限或复制到 Drafts；多文件必须带 `--file`；Plugin API 只读项（`openTypeFeatures`、`annotations`、`flowStartingPoints`）不能写，也不能生成图片/图表/HTML/Code Connect 或写评论。
+- **限制**：只读文件写入失败，需要编辑权限或复制到 Drafts；多文件必须带 `--file`；Plugin API 只读项（`openTypeFeatures`、`annotations`、`flowStartingPoints`）不能写，也不能生成图片/图表/HTML、创建或上传 Code Connect 映射，或写评论。
 
 ## 配置
 

@@ -32,7 +32,8 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 | Write to Figma | `figkit apply` declarative JSON ops: preflight, one undo step per batch, write approval | `use_figma` runs arbitrary Plugin API JS — more expressive |
 | Comments | `comments` reads comments and replies (read-only) | `get_comments`, `set_comment_resolved_state` |
 | New files, FigJam / Slides / Make / Spec | Not supported | Supported |
-| Code Connect, design-system search, shaders / 3D / motion, image / diagram generation | Not supported | Supported |
+| Code Connect | Reads existing Code Connect files in the project and annotates the matching code components and props in `design` output | Reads, creates and uploads mappings |
+| Design-system search, shaders / 3D / motion, image / diagram generation | Not supported | Supported |
 | Runtime | Local CLI + Figma desktop plugin (patched Figma for view-only files) | Official MCP server (desktop or remote) |
 | Quota | Fully local, no call-count or quota limits | Subject to your Figma plan and official MCP quotas |
 | Read-only Plugin API fields | `openTypeFeatures`, `annotations`, `flowStartingPoints` cannot be written | Same when writing through `use_figma` |
@@ -96,7 +97,7 @@ All read commands support `--json`; run `figkit help` for every option.
 - Colours are `#rrggbb` / `#rrggbbaa`; `path` for images/SVG is read by the CLI and sent with the request; variable references accept an id, library key, `Collection/Name` (names may contain `/`) or a unique name.
 - Ops cover nodes and structure (`createNode`, `update`, `setText`, `clone`, `group`, `createPage`, …), paints/effects/images/vectors (`setImageFill`, `createSvg`, `booleanOp`, `setEffects`, …), variables and styles (`createVariable`, `bindVariable`, `applyStyle`, …), components and instances (`createComponent`, `createInstance`, `combineVariants`, …) and prototype reactions (`setReactions`). Full list and fields: [docs/apply-plan.md](docs/apply-plan.md).
 - **Safety**: CLI local validation (exit 2) → plugin preflight (exit 1, writes nothing) → sequential execution, one undo step per batch; failures are not rolled back and earlier ops stay applied. The hub write token lives at `~/.config/figkit/write-token-<port>` (0600); plugin write approval is on by default.
-- **Limits**: writing to a view-only file fails — get edit access or copy it to Drafts; multiple connected files require `--file`; read-only Plugin API fields (`openTypeFeatures`, `annotations`, `flowStartingPoints`) cannot be written, nor can apply generate images/diagrams/HTML/Code Connect or write comments.
+- **Limits**: writing to a view-only file fails — get edit access or copy it to Drafts; multiple connected files require `--file`; read-only Plugin API fields (`openTypeFeatures`, `annotations`, `flowStartingPoints`) cannot be written, nor can apply generate images/diagrams/HTML, create or upload Code Connect mappings, or write comments.
 
 ## Configuration
 
