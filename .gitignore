@@ -4,3 +4,5 @@ plugin/dist/
 figma-assets/
 *.log
 .DS_Store
+__pycache__/
+*.pyc

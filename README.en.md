@@ -48,7 +48,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 `figkit setup` links the bundled `figkit` skill, prints the plugin manifest path (import it once in Figma via `Plugins → Development → Import plugin from manifest…`), and checks for a browser for `compare`. After that, run `Plugins → Development → Figkit` in Figma and keep its window open; the first `figkit` command starts a local hub (default `127.0.0.1:38451`).
 
-> View-only files (view/comment access) hide the development plugin entry. Build a separate copy with [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there; see the `figma-design` skill for the full steps.
+> View-only files (view/comment access) hide the development plugin entry. The patch scripts are bundled in `tools/figma-plugins-patch/` (from [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch)); follow [docs/figma-patch.md](docs/figma-patch.md) to build a separate Figma copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there.
 
 Optional MCP server: `claude mcp add --scope user figkit -- figkit mcp`.
 
@@ -110,7 +110,8 @@ All read commands support `--json`; run `figkit help` for every option.
 src/            CLI, hub and tool implementations (design / diff / apply / comments, …)
 plugin/         Figma plugin (src/code.ts, src/apply*.ts, src/ui.html)
 skills/         bundled figkit skill
-docs/           FORMAT.md (output format), apply-plan.md (apply spec), internals.md
+tools/          bundled patched-Figma scripts (figma-plugins-patch)
+docs/           FORMAT.md, apply-plan.md, figma-patch.md, internals.md
 test/           vitest tests and a fake Figma API
 ```
 
@@ -128,6 +129,7 @@ npm run release:sync   # sync versions, pack and update local skill / agent-kit 
 - [docs/FORMAT.md](docs/FORMAT.md): `figkit design` output format
 - [docs/apply-plan.md](docs/apply-plan.md): `figkit apply` op list, field spec and implementation status
 - [docs/internals.md](docs/internals.md): architecture, security, output fidelity and development notes
+- [docs/figma-patch.md](docs/figma-patch.md): full steps for using patched Figma on view-only files (Chinese)
 - [CHANGELOG.md](CHANGELOG.md): release history
 
 ## License
