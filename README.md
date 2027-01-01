@@ -29,7 +29,7 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 |---|---|---|
 | 读取设计稿 | `figkit design` 输出紧凑图层树，可对齐项目 CSS / Tailwind / 组件 | `get_design_context` / `get_metadata` / `get_variable_defs` |
 | 截图与资源 | `screenshot`、`assets` | `get_screenshot`、`download_assets` |
-| 写入 Figma | `figkit apply` 声明式 JSON ops：预检、整批撤销、写入审批 | `use_figma` 执行任意 Plugin API JS，表达力更强 |
+| 写入 Figma | `figkit apply` / MCP `apply` 声明式 JSON ops：预检、整批撤销、写入审批 | `use_figma` 执行任意 Plugin API JS，表达力更强 |
 | 评论 | `comments` 读取评论和回复（只读） | `get_comments`、`set_comment_resolved_state` |
 | 新建文件、FigJam / Slides / Make / Spec | 不支持 | 支持 |
 | Code Connect | 读取项目已有 Code Connect 文件，`design` 输出标注对应的代码组件和 props | 读取、创建和上传映射 |
@@ -51,7 +51,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 > 只读文件（仅查看/评论权限）会隐藏开发插件入口。项目内置补丁脚本 `tools/figma-plugins-patch/`，按 [docs/figma-patch.md](docs/figma-patch.md) 构建独立的 Figma 副本（不改原版 Figma，也不改文件权限），在副本里导入 `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` 即可。
 
-可选 MCP server：`claude mcp add --scope user figkit -- figkit mcp`。
+可选 MCP server：`claude mcp add --scope user figkit -- figkit mcp`（提供读工具和 `apply` 写工具）。
 
 ## 快速开始
 

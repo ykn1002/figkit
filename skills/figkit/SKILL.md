@@ -5,7 +5,7 @@ description: Implement a Figma frame or component faithfully in code with the `f
 
 # Implementing a Figma design with Figkit
 
-`figkit` reads and writes the live Figma file through the Figkit plugin; no Figma MCP server is used. Writes are opt-in with `figkit apply` (needs edit access). `[target]` is a Figma URL (in quotes, because it contains `&`), node ids like `12:34`, or nothing for the current selection. When a session also has the Figkit MCP tools (`get_design`, …), they take the same options.
+`figkit` reads and writes the live Figma file through the Figkit plugin; no Figma MCP server is used. Writes are opt-in with `figkit apply` or the MCP `apply` tool (needs edit access). `[target]` is a Figma URL (in quotes, because it contains `&`), node ids like `12:34`, or nothing for the current selection. When a session also has the Figkit MCP tools (`get_design`, …), they take the same options.
 
 - **`figkit` is not installed:** ask the user to install Figkit (`npm install -g @ykn1002/figkit`) and run `figkit setup --skills-dir <skills folder>`.
 - **No Figma file is connected:** ask the user to do what the error says, and wait for them; run `figkit doctor` and follow its next steps.

@@ -1,6 +1,6 @@
 /**
- * Figkit MCP server (stdio). Every tool reads the open Figma file through the
- * Figkit plugin; writes are CLI-only (`figkit apply`).
+ * Figkit MCP server (stdio). Read tools and `apply` (declarative writes) work
+ * on the open Figma file through the Figkit plugin.
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -8,12 +8,15 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { Bridge, SERVER_VERSION } from "./bridge/hub";
 import { errorMessage, log } from "./log";
+import { APPLY_OPS } from "./shared/apply";
 import { FORMAT_LEGEND } from "./shared/legend";
+import { formatApplyResult, prepareApply } from "./tools/apply";
 import { Figkit } from "./tools/ops";
 
-export const INSTRUCTIONS = `Figkit reads Figma designs for faithful implementation (writes use the \`figkit apply\` CLI).
+export const INSTRUCTIONS = `Figkit reads and writes Figma designs for faithful implementation.
 
 Workflow: get_design with assets_dir and screenshot: true (structure, exact styles, icon/image files, a PNG to look at) → build → compare_screenshot with your running page (url) or a screenshot of it, fix the listed regions, repeat.
+To edit the Figma file, call apply with ops (the same JSON ops as \`figkit apply\`): it runs a preflight first and undoes the batch on failure; dry_run validates without writing.
 Targets: a Figma URL, node ids ("12:34", comma-separated), or nothing = the user's current selection in Figma.
 
 ${FORMAT_LEGEND}`;
@@ -315,6 +318,42 @@ export function createServer(bridge: Bridge): McpServer {
     async ({ target, url, selector, wait_for, image, threshold, save_diff, file }) => {
       try {
         return visual(await figkit.compare({ target, url, selector, waitFor: wait_for, image, threshold, saveDiff: save_diff, file }));
+      } catch (e) {
+        return fail(e);
+      }
+    },
+  );
+
+  server.registerTool(
+    "apply",
+    {
+      title: "Apply edits",
+      description:
+        "Edit the open Figma file with declarative ops (the same JSON ops as `figkit apply`). A preflight checks every op first; on failure nothing is written (or the batch is undone). " +
+        `Ops: ${APPLY_OPS.join(", ")}. Use "ref": "name" on a created node and "$name" in later ops. format:"json" returns per-op results with the created ids/refs.`,
+      inputSchema: {
+        ops: z
+          .array(z.record(z.string(), z.unknown()))
+          .describe('Edit ops, e.g. { "op": "createNode", "ref": "card", "type": "FRAME", "parent": "page:Home", "width": 320, "height": 120 }.'),
+        dry_run: z.boolean().optional().describe("Validate the ops and run the plugin preflight without writing (default false)."),
+        continue_on_error: z.boolean().optional().describe("Keep going after a failed op (default false: stop and undo the batch)."),
+        format: z.enum(["text", "json"]).optional().describe("Default text; json returns the full result with per-op ids/refs."),
+        file: fileParam,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false },
+    },
+    async ({ ops, dry_run, continue_on_error, format, file }) => {
+      try {
+        const prepared = prepareApply(JSON.stringify({ ops }));
+        const res = await figkit.applyData({
+          ops: prepared,
+          dryRun: dry_run === true,
+          continueOnError: continue_on_error === true,
+          file,
+        });
+        const out = format === "json" ? JSON.stringify(res, null, 2) : formatApplyResult(res, file, prepared.length);
+        if (!res.ok) return { content: [{ type: "text" as const, text: out }], isError: true };
+        return text(out);
       } catch (e) {
         return fail(e);
       }

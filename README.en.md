@@ -29,7 +29,7 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 |---|---|---|
 | Read designs | `figkit design` prints a compact layer tree and maps tokens to your CSS / Tailwind / components | `get_design_context` / `get_metadata` / `get_variable_defs` |
 | Screenshots and assets | `screenshot`, `assets` | `get_screenshot`, `download_assets` |
-| Write to Figma | `figkit apply` declarative JSON ops: preflight, one undo step per batch, write approval | `use_figma` runs arbitrary Plugin API JS — more expressive |
+| Write to Figma | `figkit apply` / MCP `apply` declarative JSON ops: preflight, one undo step per batch, write approval | `use_figma` runs arbitrary Plugin API JS — more expressive |
 | Comments | `comments` reads comments and replies (read-only) | `get_comments`, `set_comment_resolved_state` |
 | New files, FigJam / Slides / Make / Spec | Not supported | Supported |
 | Code Connect | Reads existing Code Connect files in the project and annotates the matching code components and props in `design` output | Reads, creates and uploads mappings |
@@ -51,7 +51,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 > View-only files (view/comment access) hide the development plugin entry. The patch scripts are bundled in `tools/figma-plugins-patch/`; follow [docs/figma-patch.md](docs/figma-patch.md) to build a separate Figma copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/@ykn1002/figkit/plugin/manifest.json` there.
 
-Optional MCP server: `claude mcp add --scope user figkit -- figkit mcp`.
+Optional MCP server: `claude mcp add --scope user figkit -- figkit mcp` (read tools plus the `apply` write tool).
 
 ## Quick start
 
