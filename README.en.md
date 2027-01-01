@@ -16,7 +16,7 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 
 ## Highlights
 
-- **No call quota, no dependency on the official MCP**: the CLI and Figma desktop plugin talk through a local hub and run entirely locally — not through the official Figma MCP service, so there are no call-count or plan quotas to hit.
+- **No call quota, no dependency on the official MCP**: the CLI and Figma desktop plugin talk through a local hub and run entirely locally for reading and writing designs (only reading comments goes through the Figma REST API, which needs a token and is rate-limited) — not through the official Figma MCP service, so there are no call-count or plan quotas to hit.
 - **Context-efficient for agents**: `figkit design` condenses a design into a compact layer tree — auto layout (flex/grid), exact sizes and CSS values, tokens, component definitions with per-instance overrides — with an 8000-token budget by default and automatic truncation.
 - **Aligned with your codebase**: scans your CSS/SCSS/Less variables, Tailwind theme, text styles, components and icons, and points design colours, fonts and components at what the project already has.
 - **Read and write**: `figkit apply` edits Figma declaratively with JSON ops — preflight before writing, one undo step per batch, plugin write approval; `design --save` + `diff` list only changed layers and tokens.
@@ -30,12 +30,12 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 | Read designs | `figkit design` prints a compact layer tree and maps tokens to your CSS / Tailwind / components | `get_design_context` / `get_metadata` / `get_variable_defs` |
 | Screenshots and assets | `screenshot`, `assets` | `get_screenshot`, `download_assets` |
 | Write to Figma | `figkit apply` / MCP `apply` declarative JSON ops: preflight, one undo step per batch, write approval | `use_figma` runs arbitrary Plugin API JS — more expressive |
-| Comments | `comments` reads comments and replies (read-only) | `get_comments`, `set_comment_resolved_state` |
+| Comments | `comments` reads comments and replies (read-only; uses the Figma REST API with a token and Tier 2 rate limits) | `get_comments`, `set_comment_resolved_state` |
 | New files, FigJam / Slides / Make / Spec | Not supported | Supported |
 | Code Connect | Reads existing Code Connect files in the project and annotates the matching code components and props in `design` output | Reads, creates and uploads mappings |
 | Design-system search, shaders / 3D / motion, image / diagram generation | Not supported | Supported |
 | Runtime | Local CLI + Figma desktop plugin (patched Figma for view-only files) | Official MCP server (desktop or remote) |
-| Quota | Fully local, no call-count or quota limits | Subject to your Figma plan and official MCP quotas |
+| Quota | Reading/writing designs is local with no call-count or quota limits (comments use the Figma REST API and its rate limits) | Subject to your Figma plan and official MCP quotas |
 | Read-only Plugin API fields | `openTypeFeatures`, `annotations`, `flowStartingPoints` cannot be written | Same when writing through `use_figma` |
 
 ## Setup

@@ -16,7 +16,7 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 
 ## 项目特色
 
-- **无额度限制，不依赖官方 MCP**：CLI + Figma 桌面插件通过本地 hub 通信，完全本地运行，不走官方 Figma MCP，不受其调用次数和账号套餐额度限制。
+- **无额度限制，不依赖官方 MCP**：CLI + Figma 桌面插件通过本地 hub 通信，读写设计稿完全本地运行（只有读评论走 Figma REST API，需要 token 并受其限流），不走官方 Figma MCP，不受其调用次数和账号套餐额度限制。
 - **为 agent 省上下文**：`figkit design` 把设计稿压成紧凑图层树——自动布局（flex/grid）、精确尺寸与 CSS 值、token、组件定义与实例覆盖，默认 8000 token 预算，超出自动截断。
 - **对齐你的代码库**：自动扫描项目 CSS/SCSS/Less 变量、Tailwind 主题、文本样式、组件和图标，把设计稿里的颜色、字体、组件直接指向项目已有实现。
 - **可读也可写**：`figkit apply` 用 JSON ops 声明式改设计稿，先预检再写入、整批一次撤销、插件写入审批；`design --save` + `diff` 只列出变化的图层和 token。
@@ -30,12 +30,12 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 | 读取设计稿 | `figkit design` 输出紧凑图层树，可对齐项目 CSS / Tailwind / 组件 | `get_design_context` / `get_metadata` / `get_variable_defs` |
 | 截图与资源 | `screenshot`、`assets` | `get_screenshot`、`download_assets` |
 | 写入 Figma | `figkit apply` / MCP `apply` 声明式 JSON ops：预检、整批撤销、写入审批 | `use_figma` 执行任意 Plugin API JS，表达力更强 |
-| 评论 | `comments` 读取评论和回复（只读） | `get_comments`、`set_comment_resolved_state` |
+| 评论 | `comments` 读取评论和回复（只读；走 Figma REST API，需 token、受 Tier 2 限流） | `get_comments`、`set_comment_resolved_state` |
 | 新建文件、FigJam / Slides / Make / Spec | 不支持 | 支持 |
 | Code Connect | 读取项目已有 Code Connect 文件，`design` 输出标注对应的代码组件和 props | 读取、创建和上传映射 |
 | 设计系统搜索、shader / 3D / motion、生成图片 / 图表 | 不支持 | 支持 |
 | 运行环境 | 本地 CLI + Figma 桌面插件（只读文件需补丁版 Figma） | 官方 MCP server（桌面或远程） |
-| 调用额度 | 完全本地运行，无调用次数和额度限制 | 受 Figma 账号套餐和官方 MCP 额度限制 |
+| 调用额度 | 读写设计稿本地运行，无调用次数和额度限制（评论走 Figma REST API，受其限流） | 受 Figma 账号套餐和官方 MCP 额度限制 |
 | Plugin API 只读项 | `openTypeFeatures`、`annotations`、`flowStartingPoints` 不能写 | 通过 `use_figma` 写入时同样不能写 |
 
 ## 安装
