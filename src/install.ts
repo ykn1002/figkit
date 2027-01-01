@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { SERVER_VERSION } from "./bridge/hub";
 
 export const PACKAGE_NAME = "figkit";
-const SKILL = "figma-implement";
+const SKILL = "figkit";
 const DAY = 24 * 60 * 60 * 1000;
 
 /** The installed package's folder (dist/.. when bundled, src/.. in development). */
@@ -129,7 +129,7 @@ export function skillDirs(o: { skillsDir?: string; env?: NodeJS.ProcessEnv } = {
 }
 
 /**
- * Point `<skillsDir>/figma-implement` at the package's skill, so it changes with each update.
+ * Point `<skillsDir>/figkit` at the package's skill, so it changes with each update.
  * A copied skill from an older install is moved aside, not deleted. Returns one status line.
  */
 export function linkSkill(skillsDir: string, source = path.join(packageRoot(), "skills", SKILL)): string {

@@ -29,7 +29,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 `figkit setup` 会：
 
-1. 把内置的 `figma-implement` skill 链接到指定 skills 目录（不传 `--skills-dir` 时用 `$FIGKIT_SKILLS_DIR`，再退到 `$CLAUDE_CONFIG_DIR/skills`；都没有则只打印路径，不写入）
+1. 把内置的 `figkit` skill 链接到指定 skills 目录（不传 `--skills-dir` 时用 `$FIGKIT_SKILLS_DIR`，再退到 `$CLAUDE_CONFIG_DIR/skills`；都没有则只打印路径，不写入）
 2. 打印插件 manifest 路径：在 Figma 中 `Plugins → Development → Import plugin from manifest…` 导入一次
 3. 检查 `compare --url` 需要的浏览器（Chrome / Playwright Chromium）
 
@@ -142,7 +142,7 @@ target 可以是 Figma URL（加引号）、节点 id（`12:34`）或省略表�
 src/            CLI、hub、工具实现（design / diff / apply / comments 等）
 src/shared/     协议与 apply 字段词表
 plugin/         Figma 插件（src/code.ts、src/apply*.ts、src/ui.html）
-skills/         内置 figma-implement skill
+skills/         内置 figkit skill
 docs/           FORMAT.md（输出格式）、apply-plan.md（apply 规范）、internals.md
 test/           vitest 测试与 fake Figma API
 ```

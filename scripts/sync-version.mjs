@@ -32,8 +32,8 @@ server.version = version;
 for (const p of server.packages ?? []) if (p.identifier === "figkit") p.version = version;
 write("server.json", `${JSON.stringify(server, null, 2)}\n`);
 
-const skill = read("skills/figma-implement/SKILL.md");
-write("skills/figma-implement/SKILL.md", skill.replace(/figkit-\d+\.\d+\.\d+\.tgz/g, `figkit-${version}.tgz`));
+const skill = read("skills/figkit/SKILL.md");
+write("skills/figkit/SKILL.md", skill.replace(/figkit-\d+\.\d+\.\d+\.tgz/g, `figkit-${version}.tgz`));
 
 const DOC_FILES = ["SKILL.md", "README.md", path.join("references", "figma-patch.md")];
 

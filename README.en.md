@@ -29,7 +29,7 @@ figkit setup --skills-dir ~/.claude/skills
 
 `figkit setup`:
 
-1. Links the bundled `figma-implement` skill into the given skills folder (without `--skills-dir` it uses `$FIGKIT_SKILLS_DIR`, then `$CLAUDE_CONFIG_DIR/skills`; if none is set it only prints the path)
+1. Links the bundled `figkit` skill into the given skills folder (without `--skills-dir` it uses `$FIGKIT_SKILLS_DIR`, then `$CLAUDE_CONFIG_DIR/skills`; if none is set it only prints the path)
 2. Prints the plugin manifest path: import it once in Figma via `Plugins → Development → Import plugin from manifest…`
 3. Checks for a browser for `compare --url` (Chrome / Playwright Chromium)
 
@@ -142,7 +142,7 @@ Full field reference, examples and implementation status: [docs/apply-plan.md](d
 src/            CLI, hub and tool implementations (design / diff / apply / comments, …)
 src/shared/     protocol and apply field vocabulary
 plugin/         Figma plugin (src/code.ts, src/apply*.ts, src/ui.html)
-skills/         bundled figma-implement skill
+skills/         bundled figkit skill
 docs/           FORMAT.md (output format), apply-plan.md (apply spec), internals.md
 test/           vitest tests and a fake Figma API
 ```

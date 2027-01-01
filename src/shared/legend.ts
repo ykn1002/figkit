@@ -1,6 +1,6 @@
 /**
  * The get_design output legend. Agents get it once: as MCP server
- * instructions, or from `figkit format`, which the figma-implement skill
+ * instructions, or from `figkit format`, which the figkit skill
  * tells them to run first.
  */
 export const FORMAT_LEGEND = `get_design format — one line per layer, children indented:

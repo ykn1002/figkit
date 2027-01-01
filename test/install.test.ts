@@ -30,7 +30,7 @@ describe("linkSkill", () => {
     const skills = path.join(tmp("skills"), "nested");
     const src = source();
     expect(linkSkill(skills, src)).toContain("linked");
-    const link = path.join(skills, "figma-implement");
+    const link = path.join(skills, "figkit");
     expect(readFileSync(path.join(link, "SKILL.md"), "utf8")).toBe("new");
     expect(linkSkill(skills, src)).toBe(`✓ Figkit skill: ${link} → ${src}`);
   });
@@ -38,7 +38,7 @@ describe("linkSkill", () => {
   it("moves a copied skill aside and re-points a link to an old install", () => {
     const skills = tmp("skills");
     const src = source();
-    const link = path.join(skills, "figma-implement");
+    const link = path.join(skills, "figkit");
     mkdirSync(link);
     writeFileSync(path.join(link, "SKILL.md"), "old copy");
     expect(linkSkill(skills, src)).toContain("your copy is now");
@@ -53,10 +53,10 @@ describe("linkSkill", () => {
 
   it("replaces a dangling link", () => {
     const skills = tmp("skills");
-    symlinkSync(path.join(skills, "gone"), path.join(skills, "figma-implement"));
+    symlinkSync(path.join(skills, "gone"), path.join(skills, "figkit"));
     const src = source();
     linkSkill(skills, src);
-    expect(existsSync(path.join(skills, "figma-implement", "SKILL.md"))).toBe(true);
+    expect(existsSync(path.join(skills, "figkit", "SKILL.md"))).toBe(true);
   });
 });
 

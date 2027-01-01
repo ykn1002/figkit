@@ -295,7 +295,7 @@ figkit apply ops.json --file NAME|KEY  # 多文件连接时必须显式指定
 - `PROTOCOL_VERSION` 保持 1，只新增 `apply` 方法与 `write` 能力标记；旧客户端/旧插件互通仍只读。
 - 版本升 0.4.0，去掉 README/package/manifest 中的「read-only」表述；插件名称改为 `Figkit`（manifest 同步）。
 - `capabilities: ["inspect"]` 不影响写入（真机已验证）。
-- 同步 `skills/figma-implement/SKILL.md` 与发布资产（按现有同步流程）。
+- 同步 `skills/figkit/SKILL.md` 与发布资产（按现有同步流程）。
 
 ## 实现拆分
 
@@ -324,7 +324,7 @@ figkit apply ops.json --file NAME|KEY  # 多文件连接时必须显式指定
 
 ### Phase 4：文档、版本、真机验证
 
-- 更新 `skills/figma-implement/SKILL.md`、`docs/`、README。
+- 更新 `skills/figkit/SKILL.md`、`docs/`、README。
 - 版本 0.4.0，`npm run release:sync`，更新本地 skill 资产。
 - 真机冒烟（先复制到 Drafts 或新建测试文件）：
   - 建节点/自动布局、写图片与 filters、文字 runs/样式、渐变/阴影/模糊/蒙版。
@@ -343,7 +343,7 @@ figkit apply ops.json --file NAME|KEY  # 多文件连接时必须显式指定
 - `src/tools/apply.ts`（新）
 - `src/tools/ops.ts`
 - `src/cli.ts`
-- `skills/figma-implement/SKILL.md`
+- `skills/figkit/SKILL.md`
 - `docs/`
 - `test/apply.test.ts`（新）、`test/fake-figma.ts`、`test/fake-plugin.ts`、`test/cli.test.ts`
 

@@ -1,5 +1,5 @@
 ---
-name: figma-implement
+name: figkit
 description: Implement a Figma frame or component faithfully in code with the `figkit` CLI (design, assets) and write Figma edits with `figkit apply`. Use when the user shares a Figma link, mentions the selected frame in Figma, or asks to build, match, or edit UI in a Figma design.
 ---
 
