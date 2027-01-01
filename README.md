@@ -2,9 +2,17 @@
 
 <h1 align="center">Figkit</h1>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/figkit"><img src="https://img.shields.io/npm/v/figkit.svg" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg" alt="Node.js 20+">
+</p>
+
 <p align="center">中文 | <a href="README.en.md">English</a></p>
 
-Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma 桌面插件（可选 MCP server）。它把设计稿压缩成 agent 能直接使用的结构化文本，也支持通过 `figkit apply` 用 JSON 清单声明式修改 Figma 文件。
+Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma 桌面插件（可选 MCP server）。它把设计稿压缩成 agent 能直接使用的结构化文本，也支持通过 `figkit apply` 用 JSON 清单声明式修改 Figma 文件。日常读设计稿、改设计稿和读评论，可以基本替代官方 Figma MCP。
+
+<p align="center"><img src="docs/demo.gif" alt="figkit design 与 figkit apply 演示" width="860"></p>
 
 ## 特性
 
@@ -17,6 +25,22 @@ Figkit 是一套面向 coding agent 的 Figma 工具链：`figkit` CLI + Figma �
 - **评论**：`figkit comments` 通过 Figma REST API 读取评论和回复（需要 token）。
 - **像素比对**：`figkit compare` 把实现页面渲染后与 Figma 做像素 diff，定位差异图层（可选，需要本地浏览器）。
 - **诊断与日志**：`figkit status` / `figkit doctor` 诊断连接，日志写入 `$TMPDIR/figkit/hub.log`。
+
+## 和官方 Figma MCP 的对比
+
+日常读设计稿、改设计稿、读评论，Figkit 可以基本替代官方 Figma MCP；两者差异如下：
+
+| 能力 | Figkit | 官方 Figma MCP |
+|---|---|---|
+| 读取设计稿 | `figkit design` 输出紧凑图层树，可对齐项目 CSS / Tailwind / 组件 | `get_design_context` / `get_metadata` / `get_variable_defs` |
+| 截图与资源 | `screenshot`、`assets` | `get_screenshot`、`download_assets` |
+| 写入 Figma | `figkit apply` 声明式 JSON ops：先预检、整批一次撤销、插件写入审批 | `use_figma` 执行任意 Plugin API JS，表达力更强 |
+| 评论 | `comments` 读取评论和回复（只读） | `get_comments` 读取、`set_comment_resolved_state` 标记已解决 |
+| 新建文件、FigJam / Slides / Make / Spec | 不支持 | 支持 |
+| Code Connect、设计系统搜索、shader / 3D / motion、生成图片 / 图表 | 不支持 | 支持 |
+| 运行环境 | 本地 CLI + Figma 桌面插件（只读文件需补丁版 Figma） | 官方 MCP server（桌面或远程） |
+| 调用额度 | 本地运行，无额外调用额度 | 受 Figma 账号套餐额度限制 |
+| Plugin API 只读项 | `openTypeFeatures`、`annotations`、`flowStartingPoints` 不能写 | 通过 `use_figma` 写入时同样不能写 |
 
 ## 安装
 
@@ -34,6 +58,8 @@ figkit setup --skills-dir ~/.claude/skills
 3. 检查 `compare --url` 需要的浏览器（Chrome / Playwright Chromium）
 
 之后每次使用：在 Figma 中运行 `Plugins → Development → Figkit`，保持插件小窗口打开。第一条 `figkit` 命令会自动启动本地 hub（默认 `127.0.0.1:38451`），空闲一小时后退出。
+
+> **只读文件需要补丁版 Figma**：对只有查看/评论权限的文件，Figma 会隐藏 `Plugins → Development → Import plugin from manifest…` 入口。此时用 [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch) 生成一个独立副本（不改原版 Figma，也不改文件权限），在副本里导入 `$(npm root -g)/figkit/plugin/manifest.json` 即可；完整步骤见 `figma-design` skill。
 
 可选 MCP server（给没有 shell 的客户端）：`claude mcp add --scope user figkit -- figkit mcp`。
 
@@ -162,6 +188,7 @@ npm run release:sync   # 同步版本号、打包并更新本地 skill / agent-k
 - [docs/FORMAT.md](docs/FORMAT.md)：`figkit design` 输出格式
 - [docs/apply-plan.md](docs/apply-plan.md)：`figkit apply` op 清单、字段规范和实现状态
 - [docs/internals.md](docs/internals.md)：架构、安全、输出忠实度与开发说明
+- [CHANGELOG.md](CHANGELOG.md)：版本变更记录
 
 ## License
 

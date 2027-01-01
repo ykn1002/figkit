@@ -2,9 +2,17 @@
 
 <h1 align="center">Figkit</h1>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/figkit"><img src="https://img.shields.io/npm/v/figkit.svg" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg" alt="Node.js 20+">
+</p>
+
 <p align="center"><a href="README.md">中文</a> | English</p>
 
-Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop plugin, and an optional MCP server. It condenses a design into structured text an agent can work from directly, and can edit Figma files declaratively with JSON ops through `figkit apply`.
+Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop plugin, and an optional MCP server. It condenses a design into structured text an agent can work from directly, and can edit Figma files declaratively with JSON ops through `figkit apply`. For everyday work — reading designs, editing designs and reading comments — it can largely replace the official Figma MCP.
+
+<p align="center"><img src="docs/demo.gif" alt="figkit design and figkit apply demo" width="860"></p>
 
 ## Features
 
@@ -17,6 +25,22 @@ Figkit is a Figma toolchain for coding agents: a `figkit` CLI, a Figma desktop p
 - **Comments**: `figkit comments` reads comments and replies through the Figma REST API (needs a token).
 - **Pixel comparison**: `figkit compare` renders your implementation and pixel-diffs it against Figma, naming differing layers (optional; needs a local browser).
 - **Diagnostics and logs**: `figkit status` / `figkit doctor` diagnose the connection; logs go to `$TMPDIR/figkit/hub.log`.
+
+## Compared with the official Figma MCP
+
+For everyday work — reading designs, editing designs and reading comments — Figkit can largely replace the official Figma MCP. The differences:
+
+| Capability | Figkit | Official Figma MCP |
+|---|---|---|
+| Read designs | `figkit design` prints a compact layer tree and maps tokens to your CSS / Tailwind / components | `get_design_context` / `get_metadata` / `get_variable_defs` |
+| Screenshots and assets | `screenshot`, `assets` | `get_screenshot`, `download_assets` |
+| Write to Figma | `figkit apply` declarative JSON ops: preflight, one undo step per batch, plugin write approval | `use_figma` runs arbitrary Plugin API JS — more expressive |
+| Comments | `comments` reads comments and replies (read-only) | `get_comments`, `set_comment_resolved_state` |
+| New files, FigJam / Slides / Make / Spec | Not supported | Supported |
+| Code Connect, design-system search, shaders / 3D / motion, image / diagram generation | Not supported | Supported |
+| Runtime | Local CLI + Figma desktop plugin (patched Figma for view-only files) | Official MCP server (desktop or remote) |
+| Quota | Local, no extra call quota | Subject to your Figma plan quota |
+| Read-only Plugin API fields | `openTypeFeatures`, `annotations`, `flowStartingPoints` cannot be written | Same when writing through `use_figma` |
 
 ## Setup
 
@@ -34,6 +58,8 @@ figkit setup --skills-dir ~/.claude/skills
 3. Checks for a browser for `compare --url` (Chrome / Playwright Chromium)
 
 After that, run `Plugins → Development → Figkit` in Figma and keep its small window open. The first `figkit` command starts a local hub (default `127.0.0.1:38451`); it exits after an hour without requests.
+
+> **View-only files need patched Figma**: for files where you only have view/comment access, Figma hides the `Plugins → Development → Import plugin from manifest…` entry. In that case, use [sublimter/figma-plugins-patch](https://github.com/sublimter/figma-plugins-patch) to build a separate copy (it neither touches your original Figma nor changes file permissions) and import `$(npm root -g)/figkit/plugin/manifest.json` there; see the `figma-design` skill for the full steps.
 
 Optional MCP server (for clients without a shell): `claude mcp add --scope user figkit -- figkit mcp`.
 
@@ -162,6 +188,7 @@ npm run release:sync   # sync versions, pack and update local skill / agent-kit 
 - [docs/FORMAT.md](docs/FORMAT.md): `figkit design` output format
 - [docs/apply-plan.md](docs/apply-plan.md): `figkit apply` op list, field spec and implementation status
 - [docs/internals.md](docs/internals.md): architecture, security, output fidelity and development notes
+- [CHANGELOG.md](CHANGELOG.md): release history
 
 ## License
 

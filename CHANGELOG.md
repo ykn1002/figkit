@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.4.0 — 2027-01-01
+
+首个公开版本。
+
+- **读取设计稿**：`figkit design` 输出紧凑图层树（自动布局、尺寸、CSS 值、token、组件定义与实例覆盖），可对齐项目 CSS / Tailwind / 组件，支持 token 预算、变量 mode 解析和资源导出。
+- **检查与导出**：`outline`、`find`、`css`、`tokens`、`assets`、`screenshot`、`compare`。
+- **声明式写入**：`figkit apply` 执行 JSON ops 清单（节点、文本、填充/描边/效果/图片、矢量、变量/集合/mode、样式、组件/实例/变体/属性、原型交互、页面），两段校验、整批一次撤销、插件写入审批。
+- **设计变更对比**：`figkit design --save` 保存基线，`figkit diff` 列出变化。
+- **评论**：`figkit comments` 通过 Figma REST API 读取评论和回复。
+- **MCP server**：`figkit mcp` 以 stdio MCP server 运行，供没有 shell 的客户端使用。
+- **插件与 skill**：Figma 桌面插件（`plugin/`）和内置 `figkit` skill（`figkit setup` 链接到 skills 目录）。
