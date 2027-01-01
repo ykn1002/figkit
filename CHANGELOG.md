@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2027-01-01
+
+- 内置 `figma-plugins-patch` 补丁脚本（`tools/figma-plugins-patch/`，含 Windows 兼容脚本）和 `docs/figma-patch.md`，只读文件可直接构建补丁版 Figma
+- `figkit` skill 移除对私有 `figma-design` skill 的引用
+- README 精简并突出「无额度限制、不依赖官方 MCP」，修正 Code Connect 支持说明（支持读取项目已有映射，不支持创建/上传）
+- `release:sync` 兼容 scoped 包名的 tgz 文件名，同步更新 skill 文档里的版本号
+
 ## 0.4.0 — 2027-01-01
 
 首个公开版本。
